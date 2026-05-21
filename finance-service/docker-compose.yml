@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: Sagarmatha8848@
+      MYSQL_DATABASE: student_services_db
+    ports:
+      - "3309:3306"
+    volumes:
+      - finance_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-P", "3306", "-pSagarmatha8848@"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  finance-service:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/student_services_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Sagarmatha8848@
+    ports:
+      - "8082:8082"
+
+volumes:
+  finance_mysql_data:

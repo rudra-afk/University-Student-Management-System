@@ -1,0 +1,21 @@
+
+services:
+  leedsdb:
+    image: mysql:8.0
+    container_name: leedsdb_container
+    environment:
+      MYSQL_ROOT_PASSWORD: Sagarmatha8848@
+      MYSQL_DATABASE: student_services_db
+    ports:
+      - "3308:3306"
+    volumes:
+      - leedsdb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pDribbler@99"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+volumes:
+  leedsdb_data:

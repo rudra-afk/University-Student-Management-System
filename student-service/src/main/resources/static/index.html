@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Portal | Login</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="auth-page">
+    <section class="auth-hero">
+        <div>
+            <p class="eyebrow">Software Engineering for Service Computing</p>
+            <h1>Online Courses Student Portal</h1>
+            <p class="subtitle">Register, log in, browse available courses, enrol, manage your profile and check graduation eligibility from one microservice-based portal.</p>
+        </div>
+        <div class="hero-card-row">
+            <div class="hero-mini-card"><strong>01</strong><span>Create student and linked Finance/Library accounts</span></div>
+            <div class="hero-mini-card"><strong>02</strong><span>Enrol in courses and generate invoices</span></div>
+            <div class="hero-mini-card"><strong>03</strong><span>Check graduation against outstanding invoices</span></div>
+        </div>
+    </section>
+
+    <section class="auth-panel">
+        <div class="auth-card">
+            <div class="tabs three-tabs">
+                <button class="tab-btn active" type="button" data-tab="studentLoginForm">Student Login</button>
+                <button class="tab-btn" type="button" data-tab="adminLoginForm">Admin Login</button>
+                <button class="tab-btn" type="button" data-tab="registerForm">Register</button>
+            </div>
+            <form id="studentLoginForm" class="auth-form active" data-login-role="STUDENT">
+                <h2>Student login</h2>
+                <label>Username <input name="username" autocomplete="username" required /></label>
+                <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+                <button class="primary" type="submit">Log in as student</button>
+                <button class="link-button" type="button" data-tab="forgotPasswordForm">Forgot password?</button>
+            </form>
+            <form id="adminLoginForm" class="auth-form" data-login-role="ADMIN">
+                <h2>Admin login</h2>
+                <label>Username <input name="username" autocomplete="username" required /></label>
+                <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+                <button class="primary" type="submit">Log in as admin</button>
+                <button class="link-button" type="button" data-tab="forgotPasswordForm">Forgot password?</button>
+            </form>
+            <form id="registerForm" class="auth-form">
+                <h2>Create account</h2>
+                <div class="two-col">
+                    <label>First name <input name="firstName" required /></label>
+                    <label>Last name <input name="lastName" required /></label>
+                </div>
+                <label>Email <input name="email" type="email" required /></label>
+                <div class="two-col">
+                    <label>Username <input name="username" autocomplete="username" required /></label>
+                    <label>Password <input name="password" type="password" autocomplete="new-password" required /></label>
+                </div>
+                <button class="primary" type="submit">Register and continue</button>
+            </form>
+            <form id="forgotPasswordForm" class="auth-form">
+                <h2>Reset password</h2>
+                <label>Account email <input name="email" type="email" autocomplete="email" required /></label>
+                <button class="primary" type="submit">Send confirmation email</button>
+                <button class="link-button" type="button" data-tab="studentLoginForm">Back to login</button>
+            </form>
+            <div id="statusBanner" class="status">Choose admin login, student login, or register a student account.</div>
+        </div>
+    </section>
+</main>
+<script src="portal.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

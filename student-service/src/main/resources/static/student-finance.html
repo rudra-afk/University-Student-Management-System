@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Student Portal | Pay Invoice</title><link rel="stylesheet" href="styles.css" /></head>
+<body>
+<header id="appHeader" class="app-header"></header>
+<section class="page-hero"><p class="eyebrow">Finance</p><h1>Pay Invoice</h1><p class="subtitle">View your course invoices and pay outstanding balances.</p></section>
+<main class="content">
+    <div id="statusBanner" class="status">Loading invoices...</div>
+    <section class="card">
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Invoice</th><th>Description</th><th>Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="invoiceRows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="portal.js"></script><script src="student-finance.js"></script>
+</body></html>

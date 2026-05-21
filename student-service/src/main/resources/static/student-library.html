@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Student Portal | Borrow Books</title><link rel="stylesheet" href="styles.css" /></head>
+<body>
+<header id="appHeader" class="app-header"></header>
+<section class="page-hero"><p class="eyebrow">Library</p><h1>Borrow Books</h1><p class="subtitle">Browse available books and borrow from your linked library member account.</p></section>
+<main class="content">
+    <div id="statusBanner" class="status">Loading books...</div>
+    <section id="booksGrid" class="course-grid"></section>
+    <section class="card">
+        <h2>Borrowed Books</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="borrowRows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="portal.js"></script><script src="student-library.js"></script>
+</body></html>
